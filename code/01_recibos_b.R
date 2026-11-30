@@ -1,6 +1,6 @@
 # =============================================================================
-# 01_recibos_b.R — Agrega os Recibos B de todos os operadores
-# Distribuição de Receitas Navegante — TML
+# 01_recibos_b.R - Agrega os Recibos B de todos os operadores
+# Distribuição de Receitas Navegante - TML
 #
 # Inputs:
 #   [DATA_DIR]/Recibos B/reg_[OP]_reciboB_[ANO][MES]_*/ (ou ficheiros .zip correspondentes)
@@ -8,8 +8,8 @@
 #     - *_transactionsOperatorSystem_*.csv → vendas/receitas
 #
 # Outputs (em OUT_DIR):
-#   PT_mesano.csv               — passageiros transportados por título e operador
-#   receitas_titulo_mesano.csv  — receitas de venda por título e operador
+#   PT_mesano.csv               - passageiros transportados por título e operador
+#   receitas_titulo_mesano.csv  - receitas de venda por título e operador
 # =============================================================================
 
 source(here::here("code", "config.R"))
@@ -135,7 +135,7 @@ if (nrow(ops_raw_invalidos) > 0) {
       "%s (%s%s)",
       ops_raw_invalidos$operador,
       scales::number(ops_raw_invalidos$total_pt_raw, big.mark = ".", decimal.mark = ",", accuracy = 1),
-      ifelse(ops_raw_invalidos$operador %in% ops_em_falta, " — Recibo B em falta", "")
+      ifelse(ops_raw_invalidos$operador %in% ops_em_falta, " - Recibo B em falta", "")
     ),
     collapse = ", "
   )
@@ -165,7 +165,7 @@ if (nrow(cm_subops_raw) > 0) {
     ) |>
     dplyr::summarise(
       pt_operador  = sum(operador_total, na.rm = TRUE),
-      # sistema_total é constante entre sub-ops — guardar o max por consistência
+      # sistema_total é constante entre sub-ops - guardar o max por consistência
       pt_sistema   = max(sistema_total, na.rm = TRUE),
       .groups = "drop"
     ) |>
@@ -185,7 +185,7 @@ PT_raw <- PT_raw |>
 # O Recibo B de TT contém em OPERADOR_TOTAL os passageiros conjuntos de TT + SL.
 # O Recibo B de SL contém os passageiros exclusivos de SL (gerado no APEX por ENTITY_ID = 8).
 #
-# Método principal (APEX directo — sem necessidade de SQL / query_SL_TT.sql):
+# Método principal (APEX directo - sem necessidade de SQL / query_SL_TT.sql):
 #   - SL: retirado directamente do Recibo B de SL (reg_SL_reciboB)
 #   - TT: calculado como Recibo B de TT menos Recibo B de SL (garantindo TT + SL = Recibo B de TT)
 #
@@ -375,14 +375,14 @@ if (tem_recibo_sl) {
 
 } else {
   # ---- FALLBACK 2: Recibo B de TT como proxy TT+SL ----------------------------
-  message("AVISO: Recibo B de SL e ficheiro Oracle não encontrados — a usar Recibo B de TT como TT+SL (SL excluído do PT).")
+  message("AVISO: Recibo B de SL e ficheiro Oracle não encontrados - a usar Recibo B de TT como TT+SL (SL excluído do PT).")
   tt_sl_pt  <- NULL
   PT_raw_pt <- PT_raw |> dplyr::filter(operador != "SL")
 }
 
 # Agregar PT por ticket_code e operador_final
-# — quando separado: PT_raw_pt já não tem TT/SL; tt_sl_pt tem os valores repartidos
-# — quando fallback: PT_raw_pt tem TT (=TT+SL) sem SL
+# - quando separado: PT_raw_pt já não tem TT/SL; tt_sl_pt tem os valores repartidos
+# - quando fallback: PT_raw_pt tem TT (=TT+SL) sem SL
 PT_mesano <- PT_raw_pt |>
   group_by(
     distribution_year, distribution_month,
@@ -454,7 +454,7 @@ TX_raw <- TX_raw |>
 stopifnot(all(c("source", "ticket_code", "operador_quantity",
                 "operador_price", "siit_qty", "siit_price") %in% names(TX_raw)))
 
-# Excluir "Validations as Transactions" — são títulos sem carregamento
+# Excluir "Validations as Transactions" - são títulos sem carregamento
 # (contados só quando há pelo menos 1 validação; tratados separadamente na quota)
 TX_transacoes <- TX_raw |>
   filter(source == "Transaction")
@@ -523,9 +523,9 @@ cat("\n--- Verificação: totais PT por operador ---\n")
 if (tem_recibo_sl) {
   cat("(TT e SL separados directamente via Recibos B do APEX)\n")
 } else if (usar_oracle_tt_sl) {
-  cat("(TT e SL separados via Oracle F_VALIDATIONS — query 2b por ENTITY_ID)\n")
+  cat("(TT e SL separados via Oracle F_VALIDATIONS - query 2b por ENTITY_ID)\n")
 } else {
-  cat("(AVISO: TT inclui TT+SL — Recibo B de TT agrega ambos; Recibo B de SL não encontrado)\n")
+  cat("(AVISO: TT inclui TT+SL - Recibo B de TT agrega ambos; Recibo B de SL não encontrado)\n")
 }
 
 ops_esperados <- c("BQ", "CA", "CAP", "CM", "CP", "FT", "ML", "MS", "SL", "TB", "TT")

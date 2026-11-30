@@ -19,10 +19,10 @@ São gerados mensalmente quatro documentos principais:
    * Descreve detalhadamente as fórmulas regulamentares e hipóteses de cálculo do mês;
    * Utiliza papel timbrado institucional oficial em todas as páginas.
 
-3. **Ofício 1 — Pagamentos Imediatos** ([`code/oficio1.qmd`](../code/oficio1.qmd)):
+3. **Ofício 1 - Pagamentos Imediatos** ([`code/oficio1.qmd`](../code/oficio1.qmd)):
    * Comunicação formal a cada operador com a discriminação dos montantes a liquidar de imediato (financiados pelos canais partilhados $K$).
 
-4. **Ofício 2 — Pagamentos Incentiva +TP** ([`code/oficio2.qmd`](../code/oficio2.qmd)):
+4. **Ofício 2 - Pagamentos Incentiva +TP** ([`code/oficio2.qmd`](../code/oficio2.qmd)):
    * Comunicação formal relativa às verbas do Fundo Ambiental (Incentiva +TP), a liquidar assim que a verba governamental for transferida.
 
 ---

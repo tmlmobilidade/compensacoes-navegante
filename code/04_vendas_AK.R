@@ -1,6 +1,6 @@
 # =============================================================================
-# 04_vendas_AK.R — Agrega receitas de venda A (operadores) e K (PV/ATM)
-# Distribuição de Receitas Navegante — TML
+# 04_vendas_AK.R - Agrega receitas de venda A (operadores) e K (PV/ATM)
+# Distribuição de Receitas Navegante - TML
 #
 # - A: receita de venda dos operadores (já em receitas_titulo_mesano.csv)
 # - K: receita de canais genéricos TML (Portal VIVA e ATM/SIBS)

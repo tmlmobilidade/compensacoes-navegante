@@ -32,7 +32,7 @@ Os montantes destes canais são reportados no ficheiro mensal do Departamento IT
 
 A receita dos canais K dá entrada diretamente nas contas bancárias da TML e é posteriormente repartida pelos operadores.
 
-### Títulos sem Carregamento Mensal (VaT — Validations as Transactions)
+### Títulos sem Carregamento Mensal (VaT - Validations as Transactions)
 
 Determinadas categorias de títulos bonificados ou com gratuitidade integral para o utilizador final (tais como o Navegante Sub 18+TP, Sub 23+TP, Navegante 12 Criança e passes sociais especiais) não geram receita de venda direta ($A = 0\text{ €}$).
 

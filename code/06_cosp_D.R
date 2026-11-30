@@ -1,6 +1,6 @@
 # =============================================================================
-# 06_cosp_D.R — COSP: Compensação de Obrigação de Serviço Público (D)
-# Distribuição de Receitas Navegante — TML
+# 06_cosp_D.R - COSP: Compensação de Obrigação de Serviço Público (D)
+# Distribuição de Receitas Navegante - TML
 #
 # Regulamento 1362-C/2023:
 #   VMC_2026 = VMC_2023 × ∏(1 + TAT_ano)   arredondado ao cêntimo
@@ -96,7 +96,7 @@ cosp_dist <- quotas |>
     COSP_ij = quota * COSP_i
   )
 
-# ---- 6. D(j) — COSP por operador --------------------------------------------
+# ---- 6. D(j) - COSP por operador --------------------------------------------
 D_operador <- cosp_dist |>
   dplyr::group_by(operador) |>
   dplyr::summarise(cosp_D = sum(COSP_ij, na.rm = TRUE), .groups = "drop")

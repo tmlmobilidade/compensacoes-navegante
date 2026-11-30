@@ -1,6 +1,6 @@
 # =============================================================================
-# 03_quotas.R — Calcula PKM e Quotas de distribuição por título e operador
-# Distribuição de Receitas Navegante — TML
+# 03_quotas.R - Calcula PKM e Quotas de distribuição por título e operador
+# Distribuição de Receitas Navegante - TML
 #
 # Fórmula (Regulamento 1362-C/2023):
 #   PKM(i,j)   = PT(i,j) × distância(i,j)
@@ -29,7 +29,7 @@ distancias_mesano <- read.csv2(F_DISTANCIAS,
 titulos           <- read.csv2(file.path(LISTS_DIR, "titulos.csv"),
                                stringsAsFactors = FALSE)
 
-# Pesos — ficheiro sem header; colunas: operador_nome, peso
+# Pesos - ficheiro sem header; colunas: operador_nome, peso
 # Nomes na tabela de pesos usam OPERATOR_NAME_NAVEGANTE (ver operadores.csv)
 pesos_raw <- read.csv2(file.path(LISTS_DIR, "pesos_pkm.csv"),
                        header = FALSE, stringsAsFactors = FALSE, dec = ".")
@@ -121,7 +121,7 @@ titulos_sem_pkm <- quotas_norm |>
 
 if (length(titulos_sem_pkm) > 0) {
   message(sprintf(
-    "Títulos sem PKM (usada quota global): %d títulos — ex: %s",
+    "Títulos sem PKM (usada quota global): %d títulos - ex: %s",
     length(titulos_sem_pkm),
     paste(head(titulos_sem_pkm, 5), collapse = ", ")
   ))

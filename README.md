@@ -9,7 +9,7 @@ Replica com precisão matemática a metodologia regulamentar (Regulamento n.º 1
 - **Passageiro-Quilómetro (PKM)** e **Quotas de Repartição**
 - **Vendas A** (operadores) e **Vendas K** (Portal VIVA e SIBS)
 - **Repartição de Receitas (B)** e **Congelamento Tarifário (TAT)**
-- **Compensação provisória por Obrigações de Serviço Público — COSP (D)**
+- **Compensação provisória por Obrigações de Serviço Público - COSP (D)**
 - **Apuramento Final de Transferências Financeiras (F)**
 - **Anexo em Excel (XLSX)**
 - **Documentos Técnicos**: Informação Técnica e Ofícios de pagamento gerados automaticamente com Quarto.
@@ -56,7 +56,7 @@ Executar a query e guardar o CSV (separador `;`) em `data/08_ago_2026/input/`:
 > - **Fiscais móveis da Carris Metropolitana (`ENTITY_ID = 23`):** Desde **agosto de 2026**, as validações em terminais móveis dos fiscais passaram a estar diretamente incluídas nos Recibos B das áreas operacionais `A1` a `A4` (`ENTITY_ID` `41`, `42`, `43` e `44`). Para evitar a duplicação de valores, a leitura do ficheiro `entity23_*.csv` ([`code/code-old/query_CM_fiscaismoveis.sql`](code/code-old/query_CM_fiscaismoveis.sql)) foi removida do pipeline.
 
 > [!TIP]
-> O script seleciona automaticamente o ficheiro com o **timestamp numérico mais recente**. Para substituir um ficheiro sem apagar o anterior, adiciona `_update` ao nome (ex: `distancias_AVERAGE_DISTANCE_202608151400_update.csv`) — os ficheiros `_update` têm **prioridade automática**.
+> O script seleciona automaticamente o ficheiro com o **timestamp numérico mais recente**. Para substituir um ficheiro sem apagar o anterior, adiciona `_update` ao nome (ex: `distancias_AVERAGE_DISTANCE_202608151400_update.csv`) - os ficheiros `_update` têm **prioridade automática**.
 
 ### 3. Registar a `load_version` ou `run_id` do mês em `lists/load_versions.csv`
 
@@ -95,7 +95,7 @@ GUARDAR_RECEITAS_ANTERIORES <- FALSE # TRUE grava definitivamente os valores par
 
 ### 5. Atualizar os parâmetros de emissão em `code/doc_params.R`
 
-Todos os parâmetros de emissão estão centralizados num único ficheiro — editar apenas [`code/doc_params.R`](code/doc_params.R):
+Todos os parâmetros de emissão estão centralizados num único ficheiro - editar apenas [`code/doc_params.R`](code/doc_params.R):
 
 ```r
 # Datas de receção dos dados de bilhética:
@@ -113,7 +113,7 @@ numero_oficio     <- "TML-XXXX-XXXX-OF-XXXX-DEP"
 numero_oficio2    <- "TML-YYYY-YYYY-OF-YYYY-DEP"
 ```
 
-> A `load_version` é lida automaticamente de [`lists/load_versions.csv`](lists/load_versions.csv) (ver passo 3). Os campos de autoria (`de_pessoa1_nome`, etc.) raramente mudam — só atualizar se houver alteração de intervenientes.
+> A `load_version` é lida automaticamente de [`lists/load_versions.csv`](lists/load_versions.csv) (ver passo 3). Os campos de autoria (`de_pessoa1_nome`, etc.) raramente mudam - só atualizar se houver alteração de intervenientes.
 
 ### 6. Verificar pré-requisitos e restaurar ambiente R (`renv`)
 
@@ -219,7 +219,7 @@ Os resultados são gerados na pasta `data/{MES}_{mes_abrev}_{ANO}/output/` com o
 | `1d_validacoes_{SUFIXO}.csv`                | Quantidades de títulos gratuitos sem carregamento prévio (VaT).                                                                                                            |
 | `1e_distancias_{SUFIXO}.csv`                | Distâncias médias (km) por operador e título.                                                                                                                             |
 | `1_quotas_{SUFIXO}.csv`                     | PKM e quotas de repartição regulamentares (0 a 1).                                                                                                                         |
-| `2_vendas_A_{SUFIXO}.csv`                   | Receita e quantidades na posse de cada operador (Canais A — bilheteiras próprias).                                                                                         |
+| `2_vendas_A_{SUFIXO}.csv`                   | Receita e quantidades na posse de cada operador (Canais A - bilheteiras próprias).                                                                                         |
 | `2_vendas_K_{SUFIXO}.csv`                   | Vendas e receitas dos canais partilhados TML (Portal VIVA e Multibanco/SIBS).                                                                                                |
 | `4a_receita_titulo_distribuir_{SUFIXO}.csv` | Receita global do sistema a distribuir por título ($A + K$).                                                                                                                |
 | `4b_reparticao_B_{SUFIXO}.csv`              | Detalhe da receita devida ($B$) e congelamento TAT por título e operador.                                                                                                   |
@@ -312,11 +312,11 @@ Compensacoes/
 │   ├── 10_documentos.R           # Renderização de todos os documentos Quarto (PDF + DOCX)
 │   ├── 99_run_all.R              # Script mestre de execução sequencial (9 passos)
 │   │
-│   ├── informacao1.qmd           # Informação 1 — nota interna de resultados mensais
-│   ├── metodologia.qmd           # Anexo Metodologia — documento externo com papel timbrado
-│   ├── oficio1.qmd               # Ofício 1 — comunicação formal de pagamentos imediatos
-│   ├── oficio1_alt.qmd           # Ofício 1 (variante) — tabelas no fim dos itens numerados
-│   ├── oficio2.qmd               # Ofício 2 — comunicação formal Incentiva +TP
+│   ├── informacao1.qmd           # Informação 1 - nota interna de resultados mensais
+│   ├── metodologia.qmd           # Anexo Metodologia - documento externo com papel timbrado
+│   ├── oficio1.qmd               # Ofício 1 - comunicação formal de pagamentos imediatos
+│   ├── oficio1_alt.qmd           # Ofício 1 (variante) - tabelas no fim dos itens numerados
+│   ├── oficio2.qmd               # Ofício 2 - comunicação formal Incentiva +TP
 │   │
 │   ├── render_informacao1.R      # Script de conveniência para renderizar só a Informação 1
 │   ├── doc_params.R              # ← Parâmetros de emissão mensais (datas, refs, autores)
@@ -346,7 +346,7 @@ Compensacoes/
 │   ├── distanciasref_ago21_incompleto.csv # Distâncias estáticas (meses de verão: jun, jul, ago)
 │   ├── tat.csv                   # Taxa de Atualização Tarifária anual (TAT)
 │   ├── sazonalidade_cosp.csv     # Coeficientes mensais de sazonalidade COSP
-│   └── receitas_anteriores.csv   # Receitas históricas por operador (gitignored — não versionado)
+│   └── receitas_anteriores.csv   # Receitas históricas por operador (gitignored - não versionado)
 └── README.md
 ```
 

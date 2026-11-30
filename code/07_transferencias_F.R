@@ -1,6 +1,6 @@
 # =============================================================================
-# 07_transferencias_F.R — Calcula as transferências finais por operador
-# Distribuição de Receitas Navegante — TML
+# 07_transferencias_F.R - Calcula as transferências finais por operador
+# Distribuição de Receitas Navegante - TML
 #
 # Por operador j:
 #   A(j)   = receita na posse do operador (vendas próprias)
@@ -13,7 +13,7 @@
 #
 # Notas:
 #   - Se Total_transferir < 0: operador tem excedente (devolve à TML ou a
-#     membro do mesmo grupo económico — normalmente TST→Fertagus)
+#     membro do mesmo grupo económico - normalmente TST→Fertagus)
 #   - Cascais (CAP): não pagar mensalmente; aguardar acerto anual
 #   - COSP e Congelamento são pagos via programa "Incentiva"
 #     (só após TML receber do Estado)
@@ -72,16 +72,16 @@ transferencias <- transferencias |>
   dplyr::mutate(
     nota = dplyr::case_when(
       operador == "CAP" ~
-        "Cascais: sem pagamento mensal — aguardar acerto anual (gratuitidade municipal)",
+        "Cascais: sem pagamento mensal - aguardar acerto anual (gratuitidade municipal)",
       total_transferir < 0 ~
-        glue::glue("Excedente de {scales::number(abs(total_transferir), big.mark='.', decimal.mark=',')}€ — devolução à TML ou a Fertagus (TST)"),
+        glue::glue("Excedente de {scales::number(abs(total_transferir), big.mark='.', decimal.mark=',')}€ - devolução à TML ou a Fertagus (TST)"),
       cosp_D > 0 | congelamento_B > 0 ~
         "COSP e Congelamento pagos via Incentiva (após recebimento do Estado)",
       TRUE ~ ""
     ),
     pagamento_imediato = dplyr::case_when(
       operador == "CAP"     ~ 0,
-      total_transferir < 0  ~ 0,    # devolução — tratar separadamente
+      total_transferir < 0  ~ 0,    # devolução - tratar separadamente
       TRUE                  ~ F_transferencia
     ),
     pagamento_incentiva = dplyr::case_when(
@@ -99,7 +99,7 @@ transferencias <- transferencias |>
 # ---- Sumário -----------------------------------------------------------------
 mes_nome <- c("Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho",
               "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro")[MES]
-cat("\n=== TRANSFERÊNCIAS FINAIS —", mes_nome, ANO, "===\n\n")
+cat("\n=== TRANSFERÊNCIAS FINAIS -", mes_nome, ANO, "===\n\n")
 transferencias |>
   dplyr::select(operador, nome_operador, receita_A, receita_B, cosp_D, congelamento_B,
                 F_transferencia, total_transferir, nota) |>

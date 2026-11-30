@@ -1,6 +1,6 @@
 # Distâncias, Pesos e Quotas de Repartição
 
-Para converter o número de passageiros transportados na unidade de trabalho do sistema de transportes — o **Passageiro-Quilómetro (PKM)** — é necessário associar a cada par operador-título a respetiva **distância média percorrida** ($\bar{d}_{i,j}$, em km) e o **peso operacional ponderador** ($\text{Peso}_j$), apurando em seguida as **quotas dinâmicas de repartição**.
+Para converter o número de passageiros transportados na unidade de trabalho do sistema de transportes - o **Passageiro-Quilómetro (PKM)** - é necessário associar a cada par operador-título a respetiva **distância média percorrida** ($\bar{d}_{i,j}$, em km) e o **peso operacional ponderador** ($\text{Peso}_j$), apurando em seguida as **quotas dinâmicas de repartição**.
 
 ---
 

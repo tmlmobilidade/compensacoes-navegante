@@ -1,6 +1,6 @@
 # =============================================================================
-# 02_distancias.R — Resolve as distâncias médias por título e operador
-# Distribuição de Receitas Navegante — TML
+# 02_distancias.R - Resolve as distâncias médias por título e operador
+# Distribuição de Receitas Navegante - TML
 #
 # Hierarquia de distâncias (Regulamento 1362-C/2023, Secção VIII):
 #  1. Distância dinâmica APEX (para CM, CAP e ML) → *V_REG_AVERAGE_DISTANCE_FINAL_ALL_*.csv
@@ -177,7 +177,7 @@ titulos_codigos <- titulos |>
   dplyr::select(ticket_code) |>
   dplyr::distinct()
 
-# Nota: a tabela de referência já usa ticket_code como chave —
+# Nota: a tabela de referência já usa ticket_code como chave -
 # não há um campo explícito de "ticket_code base" nos dados de referência.
 # A hierarquia de fallback é assinalada como NA / 0 e documentada no output.
 # TODO: implementar hierarquia completa quando disponível.

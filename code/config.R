@@ -1,6 +1,6 @@
 # =============================================================================
-# config.R — Parâmetros globais e constantes regulamentares
-# Distribuição de Receitas Navegante — TML
+# config.R - Parâmetros globais e constantes regulamentares
+# Distribuição de Receitas Navegante - TML
 # =============================================================================
 
 # ---- PARÂMETROS PRINCIPAIS (alterar aqui) ------------------------------------
@@ -160,7 +160,7 @@ F_APEX_DISTANCIAS <- selecionar_ficheiro_recente(
   pattern_pref = "AVERAGE_DISTANCE.*\\.csv$"
 )
 
-# Ficheiro Oracle com validações TT (entity 5) e SL (entity 8) — query 2b de query_SL_TT.sql (FALLBACK)
+# Ficheiro Oracle com validações TT (entity 5) e SL (entity 8) - query 2b de query_SL_TT.sql (FALLBACK)
 # NOTA: No fluxo principal, TT e SL são separados directamente através dos Recibos B do APEX.
 # Este ficheiro só é utilizado se não existir Recibo B de SL.
 TT_ENTITY_ID <- 5L    # Transtejo (TT)
@@ -216,12 +216,12 @@ N_PASSES_COMPENSAR <- 8472279L
 # Retenção da TML sobre o valor a compensar mensalmente
 RETENCAO_TML <- 0.025
 
-# ---- TAT — Taxa de Atualização Tarifária -------------------------------------
+# ---- TAT - Taxa de Atualização Tarifária -------------------------------------
 # Valores confirmados pela AMT (calculados em final de outubro de cada ano):
 #   2024 = 0.0643 (~6.43%)
 #   2025 = 0.0202 (~2.02%)
 #   2026 = 0.0228 (~2.28%)
-# (o tat.csv foi corrigido — os anos 2024 e 2026 estavam trocados na versão original)
+# (o tat.csv foi corrigido - os anos 2024 e 2026 estavam trocados na versão original)
 TAT_FILE <- file.path(LISTS_DIR, "tat.csv")
 
 # Função auxiliar: calcula o factor cumulativo TAT até ao ano corrente

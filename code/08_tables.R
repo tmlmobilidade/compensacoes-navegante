@@ -1,14 +1,14 @@
 # =============================================================================
-# 08_tables.R — Exporta relatório consolidado de compensações em Excel (xlsx)
-# Distribuição de Receitas Navegante — TML
+# 08_tables.R - Exporta relatório consolidado de compensações em Excel (xlsx)
+# Distribuição de Receitas Navegante - TML
 #
 # Gera o workbook 'tabela_transferencias_<sufixo>.xlsx' com as seguintes folhas:
-#   "0 - Global"               — Tabela cruzada consolidada de transferências (TT+SL agregados)
-#   "1 - Quotas"               — Quotas de distribuição por título e operador (formato wide)
-#   "2 - Vendas AK"            — Resumo e detalhe de vendas A (operadores) e K (canais TML)
-#   "4 - Receita B e CongNav B"— Receita bilheteira devida e congelamento por operador
-#   "5 - Pag Conta COSP D"     — Parâmetros regulamentares COSP e pagamentos por operador
-#   "6 - Transferencias F"     — Formato longo de transferências por métrica (TT+SL agregados)
+#   "0 - Global"               - Tabela cruzada consolidada de transferências (TT+SL agregados)
+#   "1 - Quotas"               - Quotas de distribuição por título e operador (formato wide)
+#   "2 - Vendas AK"            - Resumo e detalhe de vendas A (operadores) e K (canais TML)
+#   "4 - Receita B e CongNav B"- Receita bilheteira devida e congelamento por operador
+#   "5 - Pag Conta COSP D"     - Parâmetros regulamentares COSP e pagamentos por operador
+#   "6 - Transferencias F"     - Formato longo de transferências por métrica (TT+SL agregados)
 #
 # Cabeçalhos: tom dourado (gold).
 # Nomes e ordenação de operadores alternativos:
@@ -161,8 +161,8 @@ dist_raw$distancia_km <- as.numeric(gsub(",", ".", dist_raw$distancia_km))
 total_K_val <- sum(rtd_raw$receita_K, na.rm = TRUE)
 
 # ---- 2. Paleta de Cores e Estilos --------------------------------------------
-cor_gold_dark   <- "#FFC000"  # DarkGoldenrod — cabeçalho principal
-cor_gold_sub    <- "#FFE699"  # Metallic Gold — subcabeçalhos
+cor_gold_dark   <- "#FFC000"  # DarkGoldenrod - cabeçalho principal
+cor_gold_sub    <- "#FFE699"  # Metallic Gold - subcabeçalhos
 cor_gold_light  <- "#FFF2CC"  # Fundo para totais e destaques
 cor_op_col      <- "#FAF6EC"  # Fundo suave para colunas de identificação
 cor_alt_row     <- "#FCFBF7"  # Linhas alternadas muito subtis
@@ -458,7 +458,7 @@ names_global <- c(
 
 # Escrever título e cabeçalhos
 mergeCells(wb, ws_g, rows = 1, cols = 1:16)
-writeData(wb, ws_g, x = paste0("     Tabela 0 - Síntese Global de Transferências — ", mes_nome, " ", ANO),
+writeData(wb, ws_g, x = paste0("     Tabela 0 - Síntese Global de Transferências - ", mes_nome, " ", ANO),
           startRow = 1, startCol = 1)
 addStyle(wb, ws_g, st_title, rows = 1, cols = 1:16, gridExpand = TRUE)
 setRowHeights(wb, ws_g, rows = 1, heights = 26)
@@ -561,7 +561,7 @@ quotas_out <- quotas_wide |>
 # Título
 n_q_cols <- ncol(quotas_out)
 mergeCells(wb, ws_q, rows = 1, cols = 1:n_q_cols)
-writeData(wb, ws_q, x = paste0("     Tabela 1 - Quotas de Repartição por Título e Operador — ", mes_nome, " ", ANO),
+writeData(wb, ws_q, x = paste0("     Tabela 1 - Quotas de Repartição por Título e Operador - ", mes_nome, " ", ANO),
           startRow = 1, startCol = 1)
 addStyle(wb, ws_q, st_title, rows = 1, cols = 1:n_q_cols, gridExpand = TRUE)
 setRowHeights(wb, ws_q, rows = 1, heights = 26)
@@ -642,7 +642,7 @@ col_1a <- n_q_cols + 2                       # 1 coluna vazia de separação
 setColWidths(wb, ws_q, cols = col_1a - 1, widths = 10)
 end_1a <- write_ops_block(
   pt_out, col_1a,
-  paste0("     Tabela 1a - Passageiros Transportados por Título e Operador — ", mes_nome, " ", ANO),
+  paste0("     Tabela 1a - Passageiros Transportados por Título e Operador - ", mes_nome, " ", ANO),
   c(ordem_ops_sep, "Total"), "#,##0"
 )
 # Coluna Total sempre a preto
@@ -665,7 +665,7 @@ col_1b <- end_1a + 2
 setColWidths(wb, ws_q, cols = col_1b - 1, widths = 10)
 write_ops_block(
   dist_out, col_1b,
-  paste0("     Tabela 1b - Distância Média (km) por Título e Operador — ", mes_nome, " ", ANO),
+  paste0("     Tabela 1b - Distância Média (km) por Título e Operador - ", mes_nome, " ", ANO),
   paste0(ordem_ops_sep, "\n(", fontes_op, ")"), "#,######0.000000"
 )
 
@@ -751,7 +751,7 @@ detalhe_ak_full <- bind_rows(detalhe_ak, detalhe_totais)
 
 # --- Escrever Folha 2 ---
 mergeCells(wb, ws_ak, rows = 1, cols = 1:11)
-writeData(wb, ws_ak, x = paste0("     Tabela 2 - Vendas Navegante: Operadores (A) e Canais Partilhados TML (K) — ", mes_nome, " ", ANO),
+writeData(wb, ws_ak, x = paste0("     Tabela 2 - Vendas Navegante: Operadores (A) e Canais Partilhados TML (K) - ", mes_nome, " ", ANO),
           startRow = 1, startCol = 1)
 addStyle(wb, ws_ak, st_title, rows = 1, cols = 1:11, gridExpand = TRUE)
 setRowHeights(wb, ws_ak, rows = 1, heights = 26)
@@ -1089,7 +1089,7 @@ tab_b_full <- bind_rows(
 
 # Título
 mergeCells(wb, ws_b, rows = 1, cols = 1:8)
-writeData(wb, ws_b, x = paste0("     Tabela 4 - Receita Bilheteira Devida [B] e Congelamento Navegante [CongNav B] — ", mes_nome, " ", ANO),
+writeData(wb, ws_b, x = paste0("     Tabela 4 - Receita Bilheteira Devida [B] e Congelamento Navegante [CongNav B] - ", mes_nome, " ", ANO),
           startRow = 1, startCol = 1)
 addStyle(wb, ws_b, st_title, rows = 1, cols = 1:8, gridExpand = TRUE)
 setRowHeights(wb, ws_b, rows = 1, heights = 26)
@@ -1140,7 +1140,7 @@ setColWidths(wb, ws_b, cols = 7, widths = 14)
 setColWidths(wb, ws_b, cols = 8, widths = 16)
 
 # =============================================================================
-# Tabela detalhada da Receita Devida [B] por título × operador (wide) — abaixo do resumo
+# Tabela detalhada da Receita Devida [B] por título × operador (wide) - abaixo do resumo
 # =============================================================================
 if (!is.null(rep_b_raw)) {
   # Pivot wide: dist_receita por título e operador
@@ -1345,7 +1345,7 @@ tab_cosp_full <- bind_rows(
 
 # --- Escrever Folha 5 ---
 mergeCells(wb, ws_cosp, rows = 1, cols = 1:6)
-writeData(wb, ws_cosp, x = paste0("     Tabela 5 - Pagamentos por Conta COSP (D) e Parâmetros Regulamentares — ", mes_nome, " ", ANO),
+writeData(wb, ws_cosp, x = paste0("     Tabela 5 - Pagamentos por Conta COSP (D) e Parâmetros Regulamentares - ", mes_nome, " ", ANO),
           startRow = 1, startCol = 1)
 addStyle(wb, ws_cosp, st_title, rows = 1, cols = 1:6, gridExpand = TRUE)
 setRowHeights(wb, ws_cosp, rows = 1, heights = 26)
@@ -1413,7 +1413,7 @@ for (i in seq_len(n_cop)) {
 }
 
 # =============================================================================
-# Tabela detalhada COSP por título × operador (wide) — abaixo do resumo
+# Tabela detalhada COSP por título × operador (wide) - abaixo do resumo
 # =============================================================================
 
 # Construir wide: COSP_ij por título e operador
@@ -1554,7 +1554,7 @@ n_cols_f6 <- ncol(folha6_df)
 
 # Título
 mergeCells(wb, ws_f, rows = 1, cols = 1:n_cols_f6)
-writeData(wb, ws_f, x = paste0("     Tabela 6 - Transferências Mensais TML por Métrica e Operador — ", mes_nome, " ", ANO),
+writeData(wb, ws_f, x = paste0("     Tabela 6 - Transferências Mensais TML por Métrica e Operador - ", mes_nome, " ", ANO),
           startRow = 1, startCol = 1)
 addStyle(wb, ws_f, st_title, rows = 1, cols = 1:n_cols_f6, gridExpand = TRUE)
 setRowHeights(wb, ws_f, rows = 1, heights = 26)

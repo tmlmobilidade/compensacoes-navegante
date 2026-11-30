@@ -1,6 +1,6 @@
 # =============================================================================
-# 99_run_all.R — Script mestre: corre todos os passos em sequência
-# Distribuição de Receitas Navegante — TML
+# 99_run_all.R - Script mestre: corre todos os passos em sequência
+# Distribuição de Receitas Navegante - TML
 #
 # Uso:
 #   Rscript code/99_run_all.R          # usa ANO/MES do config.R
@@ -32,7 +32,7 @@ if (!is.na(Sys.getenv("MES", unset = NA))) {
 # ---- Utilitário: correr um passo com tratamento de erro ----------------------
 run_step <- function(script_name, descricao) {
   cat(sprintf("\n%s\n", strrep("=", 70)))
-  cat(sprintf("PASSO: %s — %s\n", script_name, descricao))
+  cat(sprintf("PASSO: %s - %s\n", script_name, descricao))
   cat(sprintf("%s\n", strrep("=", 70)))
 
   t0 <- proc.time()
@@ -59,7 +59,7 @@ source(here::here("code", "00_setup.R"))
 source(here::here("code", "config.R"))
 
 cat(sprintf("\n%s\n", strrep("#", 70)))
-cat(sprintf("# DISTRIBUIÇÃO RECEITAS NAVEGANTE — %s %d\n",
+cat(sprintf("# DISTRIBUIÇÃO RECEITAS NAVEGANTE - %s %d\n",
             toupper(month.name[MES]), ANO))
 cat(sprintf("# Output: %s\n", OUT_DIR))
 cat(sprintf("%s\n\n", strrep("#", 70)))
@@ -81,7 +81,7 @@ resultados <- list(
 t_total <- (proc.time() - t_inicio)[["elapsed"]]
 
 cat(sprintf("\n%s\n", strrep("=", 70)))
-cat(sprintf("SUMÁRIO FINAL — %s %d\n", month.name[MES], ANO))
+cat(sprintf("SUMÁRIO FINAL - %s %d\n", month.name[MES], ANO))
 cat(sprintf("%s\n", strrep("=", 70)))
 
 n_ok  <- sum(unlist(resultados), na.rm = TRUE)
@@ -144,6 +144,6 @@ cat(sprintf("\n%s\n", strrep("=", 70)))
 if (n_err == 0) {
   cat("✓ Pipeline completo sem erros.\n")
 } else {
-  cat("✗ Pipeline concluído COM ERROS — verificar output acima.\n")
+  cat("✗ Pipeline concluído COM ERROS - verificar output acima.\n")
 }
 cat(sprintf("%s\n", strrep("=", 70)))

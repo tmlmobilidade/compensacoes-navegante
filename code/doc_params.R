@@ -1,6 +1,6 @@
 # =============================================================================
-# doc_params.R — Parâmetros de emissão dos documentos oficiais (mês a mês)
-# Distribuição de Receitas Navegante — TML
+# doc_params.R - Parâmetros de emissão dos documentos oficiais (mês a mês)
+# Distribuição de Receitas Navegante - TML
 #
 # Editar este ficheiro a cada nova emissão mensal.
 # É automaticamente carregado por informacao1.qmd, oficio1.qmd,

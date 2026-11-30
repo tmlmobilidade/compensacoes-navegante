@@ -1,5 +1,5 @@
 -- ============================================================
--- query_SL_TT.sql — Separação TT (Transtejo) / SL (Soflusa)
+-- query_SL_TT.sql - Separação TT (Transtejo) / SL (Soflusa)
 -- Fonte: DW_PROC.F_VALIDATIONS
 --
 -- Método: georreferenciação por RUN_CODE
@@ -56,7 +56,7 @@ ORDER BY TICKET_CODE, ENTITY_ID, RUN_CODE;
 
 
 -- ============================================================
--- Query 2 (referência) — versão granular completa
+-- Query 2 (referência) - versão granular completa
 -- Inclui REF_STOP_ID, ROUTE, VALID_TYPE_ID, VALBYPROF, PROFILENAME.
 -- Útil para auditoria/diagnóstico; não necessária para o pipeline R.
 -- ============================================================
@@ -78,7 +78,7 @@ ORDER BY TICKET_CODE, ENTITY_ID, RUN_CODE;
 
 
 -- ============================================================
--- Query 1 (diagnóstico) — PT por operador/título, todos os operadores
+-- Query 1 (diagnóstico) - PT por operador/título, todos os operadores
 -- Não necessária para o pipeline R.
 -- ============================================================
 -- SELECT

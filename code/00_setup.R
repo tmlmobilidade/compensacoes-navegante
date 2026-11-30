@@ -1,6 +1,6 @@
 # =============================================================================
-# 00_setup.R — Instalação e carregamento de pacotes
-# Distribuição de Receitas Navegante — TML
+# 00_setup.R - Instalação e carregamento de pacotes
+# Distribuição de Receitas Navegante - TML
 # =============================================================================
 
 pkgs_needed <- c(

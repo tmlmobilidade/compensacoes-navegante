@@ -1,6 +1,6 @@
 # =============================================================================
-# 05_reparticao_B.R — Repartição de receitas por operador (B) + Congelamento
-# Distribuição de Receitas Navegante — TML
+# 05_reparticao_B.R - Repartição de receitas por operador (B) + Congelamento
+# Distribuição de Receitas Navegante - TML
 #
 # Calcula:
 #   dist_receita_operador_titulo(i,j) = Quota(i,j) × receita_distribuir(i)
@@ -28,7 +28,7 @@ quotas   <- read.csv2(F_QUOTAS,
 rtd      <- read.csv2(F_RTD,
                       stringsAsFactors = FALSE)
 
-# ---- TAT — factor cumulativo -------------------------------------------------
+# ---- TAT - factor cumulativo -------------------------------------------------
 tat_df <- read.csv2(TAT_FILE, stringsAsFactors = FALSE, dec = ".")
 tat_df$tat <- as.numeric(tat_df$tat)
 
@@ -73,12 +73,12 @@ verif_titulos <- dist_ij |>
 
 max_dif <- max(abs(verif_titulos$dif), na.rm = TRUE)
 if (max_dif > 0.05) {
-  warning(sprintf("Diferença máxima de distribuição por título: %.4f€ — verificar!", max_dif))
+  warning(sprintf("Diferença máxima de distribuição por título: %.4f€ - verificar!", max_dif))
 } else {
   message(sprintf("✓ Distribuição por título OK (dif. máx. = %.6f€)", max_dif))
 }
 
-# ---- B(j) — Receita bilheteira devida por operador --------------------------
+# ---- B(j) - Receita bilheteira devida por operador --------------------------
 B_operador <- dist_ij |>
   dplyr::group_by(operador) |>
   dplyr::summarise(

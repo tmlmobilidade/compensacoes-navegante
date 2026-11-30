@@ -1,6 +1,6 @@
 # =============================================================================
-# 10_documentos.R — Renderiza relatórios e ofícios em Typst (PDF) e Word (DOCX)
-# Distribuição de Receitas Navegante — TML
+# 10_documentos.R - Renderiza relatórios e ofícios em Typst (PDF) e Word (DOCX)
+# Distribuição de Receitas Navegante - TML
 # =============================================================================
 
 source(here::here("code", "config.R"))
