@@ -368,20 +368,28 @@ O apuramento da compensação pelo congelamento tarifário tem por base a TAT de
 O fator de compensação acumulado é determinado pelo produto das taxas de atualização tarifária em cadeia desde 2024 até ao ano em curso (`r ANO`):
 
 $$
-\text{Fator TAT} = \prod_{\text{ano}=2024}^{`r ANO`} (1 + \text{TAT}_{\text{ano}}) - 1
+\text{Congelamento}_{\text{Passes Navegante}} = (1 + \text{TAT}_{2024}) \times (1 + \text{TAT}_{2025}) \times (1 + \text{TAT}_{2026}) - 1
 $$
 
-Para cada Operador $j$ e título $i$, a compensação monetária calcula-se aplicando este fator à respetiva receita devida:
+Em que os valores da TAT são:
 
-$$
-\text{ReceitaCompensar}_{i,j} = B_{i,j} \times \text{Fator TAT}
-$$
+```{r}
+t_tat <- data.frame(
+  Ano = c("2024", "2025", "2026"),
+  `TAT (%)` = c("6,43", "2,02", "2,28"),
+  check.names = FALSE,
+  stringsAsFactors = FALSE
+)
 
-O montante total provisório da compensação devida ao Operador $j$ ($\text{CongNav}[B]_j$) corresponde ao somatório da receita a compensar em todos os títulos Navegante:
+tml_table(
+  t_tat,
+  align = c("c", "c"),
+  width = 0.2,
+  bold_total = FALSE
+)
+```
 
-$$
-\text{CongNav}[B]_j = \sum_i \text{ReceitaCompensar}_{i,j}
-$$ 
+<!-- A soma do congelamento por título e por cada Operador resulta no valor total de compensação pelo congelamento dos preços dos passes Navegante por Operador. -->
 
 A @tbl-4 resume o procedimento de cálculo da compensação por congelamento dos preços dos passes Navegante aplicada às respetivas receitas. Na Tabela 4 do ficheiro “`r paste0("Anexo_Calculos_", SUFIXO, ".xlsx")`” é apresentado o valor de compensação por conta do congelamento dos passes Navegante, por título e por operador.
 
