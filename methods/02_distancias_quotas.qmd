@@ -99,6 +99,18 @@ A quota final $\text{Quota}_{i, j}$ é expressa em percentagem e obedece rigoros
 
 $$\sum_{j} \text{Quota}_{i, j} = 1 \quad (100\%) \quad \forall i$$
 
+### Exclusão de Títulos sem Vendas
+
+A partir do apuramento de **setembro de 2026**, os títulos de transporte que não registem vendas no mês ($\text{Qtd Total Vendida}_i = 0$ em `4a_receita_titulo_distribuir_{SUFIXO}.csv`, considerando vendas dos operadores $A$, canais partilhados $K$ e validações sem carregamento) têm todos os respetivos pares `(ticket_code, operador)` **removidos** do ficheiro de quotas `1_quotas_{SUFIXO}.csv`.
+
+::: {.callout-note}
+## Motivação e Consistência entre Repositórios
+* Como o ficheiro `1_quotas_{SUFIXO}.csv` é consumido diretamente por outros repositórios e análises a jusante, não faz sentido publicar valores de quota para títulos sem qualquer venda no mês.
+* Para o filtro estar disponível no cálculo das quotas, no pipeline mestre ([`code/99_run_all.R`](../code/99_run_all.R)) o script `04_vendas_AK.R` é executado antes de `03_quotas.R`.
+* No Excel (`Anexo_Calculos_{SUFIXO}.xlsx`, folha `1 - Quotas`), estes títulos sem vendas apresentam quota igual a $0\%$ para todos os operadores (e `Total Quota` igual a $0\%$).
+* Esta regra não altera os montantes financeiros apurados (receita $B$, congelamento ou COSP $D$), uma vez que títulos sem vendas têm receita a distribuir e passes a compensar iguais a zero.
+:::
+
 <!-- ## Mecanismo de Fallback: Quota Global
 
 Existem títulos de transporte com procura sazonal ou rara (como certos Passes de Acompanhante ou PACs) que podem registar zero validações ou distância nula de passageiros transportados num determinado mês.
@@ -118,9 +130,9 @@ Esta regra de fallback assegura que a matriz de quotas coincide a 100% com a Tab
 
 ### Script: `03_quotas.R` {.unnumbered}
 
-O script [`code/03_quotas.R`](../code/03_quotas.R) junta os passageiros apurados no passo 1 com as distâncias resolvidas no passo 2 e os pesos regulamentares.
+O script [`code/03_quotas.R`](../code/03_quotas.R) junta os passageiros apurados no passo 1 com as distâncias resolvidas no passo 2 e os pesos regulamentares, removendo em seguida (a partir de setembro de 2026) os pares `(ticket_code, operador)` dos títulos sem vendas registadas em `4a_receita_titulo_distribuir_{SUFIXO}.csv`.
 
 **Output gerado:**
 
-* `1_quotas_{SUFIXO}.csv`: Contém as colunas `operador`, `ticket_code`, `pt_operador`, `distancia_km`, `peso`, `pkm`, `quota_raw`, `quota` e `quota_fonte` (`"pkm"` ou `"global_fallback"`).
+* `1_quotas_{SUFIXO}.csv`: Contém as colunas `operador`, `ticket_code`, `pt_operador`, `distancia_km`, `peso`, `pkm`, `quota_raw`, `quota` e `quota_fonte` (`"pkm"` ou `"quota_global"`), incluindo apenas títulos com vendas no mês a partir de setembro de 2026.
 

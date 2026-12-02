@@ -11,12 +11,13 @@
 # têm dist=0 ou PT=0), usar a quota média do operador (média sobre outros títulos).
 #
 # Inputs:
-#   OUT_DIR/PT_mesano.csv
-#   OUT_DIR/distancias_mesano.csv
+#   OUT_DIR/1a_PT_mesano.csv
+#   OUT_DIR/1e_distancias_mesano.csv
+#   OUT_DIR/4a_receita_titulo_distribuir_mesano.csv  (desde set/2026: filtro de vendas > 0)
 #   lists/pesos_pkm.csv
 #
 # Output:
-#   OUT_DIR/quotas_mesano.csv   (ticket_code × operador → quota [0,1])
+#   OUT_DIR/1_quotas_mesano.csv   (ticket_code × operador → quota [0,1]; desde set/2026 apenas títulos com vendas > 0)
 # =============================================================================
 
 source(here::here("code", "config.R"))
@@ -156,6 +157,33 @@ quotas_mesano <- quotas_norm |>
     pkm, quota_raw, quota, quota_fonte
   ) |>
   dplyr::arrange(ticket_code, operador)
+
+# ---- Excluir títulos sem vendas no mês (a partir de setembro de 2026) --------
+# A partir de setembro de 2026, removem-se de F_QUOTAS todos os pares
+# (ticket_code, operador) cuja quantidade total vendida no mês (qty_total) é 0.
+if (ANO > 2026L || (ANO == 2026L && MES >= 9L)) {
+  if (file.exists(F_RTD)) {
+    rtd_vendas <- read.csv2(F_RTD, stringsAsFactors = FALSE, dec = ",") |>
+      dplyr::mutate(
+        ticket_code = as.integer(ticket_code),
+        qty_total   = as.numeric(gsub(",", ".", qty_total))
+      )
+    titulos_com_vendas <- rtd_vendas |>
+      dplyr::filter(!is.na(qty_total) & qty_total > 0) |>
+      dplyr::pull(ticket_code)
+    n_antes <- dplyr::n_distinct(quotas_mesano$ticket_code)
+    quotas_mesano <- quotas_mesano |>
+      dplyr::filter(ticket_code %in% titulos_com_vendas)
+    n_depois <- dplyr::n_distinct(quotas_mesano$ticket_code)
+    message(sprintf(
+      "✓ Filtro de vendas (desde set/2026): removidos %d título(s) sem vendas (%d → %d títulos em %s).",
+      n_antes - n_depois, n_antes, n_depois, basename(F_QUOTAS)
+    ))
+  } else {
+    warning("Ficheiro de vendas/RTD não encontrado (", F_RTD,
+            "). Execute 04_vendas_AK.R antes de 03_quotas.R para filtrar títulos sem vendas.")
+  }
+}
 
 quota_out <- F_QUOTAS
 write.csv2(quotas_mesano, quota_out, row.names = FALSE)
