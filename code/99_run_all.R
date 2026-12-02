@@ -10,8 +10,8 @@
 #   00. Setup de pacotes
 #   01. Agrega Recibos B (PT + transações)
 #   02. Resolve distâncias médias
-#   03. Calcula quotas (PKM)
 #   04. Agrega vendas A (operadores) + K (PV/ATM)
+#   03. Calcula quotas (PKM) — filtra títulos sem vendas usando output de 04
 #   05. Repartição receita B + Congelamento TAT
 #   06. COSP (D)
 #   07. Transferências finais (F)
@@ -68,8 +68,8 @@ cat(sprintf("%s\n\n", strrep("#", 70)))
 resultados <- list(
   "01_recibos_b.R"        = run_step("01_recibos_b.R",        "Agrega Recibos B"),
   "02_distancias.R"       = run_step("02_distancias.R",       "Distâncias médias"),
-  "03_quotas.R"           = run_step("03_quotas.R",           "Quotas PKM"),
   "04_vendas_AK.R"        = run_step("04_vendas_AK.R",        "Vendas A + K"),
+  "03_quotas.R"           = run_step("03_quotas.R",           "Quotas PKM"),
   "05_reparticao_B.R"     = run_step("05_reparticao_B.R",     "Repartição B + Congelamento"),
   "06_cosp_D.R"           = run_step("06_cosp_D.R",           "COSP (D)"),
   "07_transferencias_F.R" = run_step("07_transferencias_F.R", "Transferências (F)"),
