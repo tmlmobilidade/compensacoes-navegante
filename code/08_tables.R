@@ -550,10 +550,16 @@ for (op in ordem_ops_sep) {
   if (!op %in% names(quotas_wide)) quotas_wide[[op]] <- 0
 }
 
+# Títulos com vendas no mês (qty_total > 0); títulos sem vendas ficam com quotas a 0
+titulos_com_vendas <- rtd_raw |>
+  filter(!is.na(qty_total) & qty_total > 0) |>
+  pull(ticket_code)
+
 quotas_wide <- titulos_df |>
   select(ticket_code, titulo_nome) |>
   left_join(quotas_wide, by = "ticket_code") |>
   mutate(across(all_of(ordem_ops_sep), ~ replace_na(.x, 0))) |>
+  mutate(across(all_of(ordem_ops_sep), ~ if_else(ticket_code %in% titulos_com_vendas, .x, 0))) |>
   arrange(ticket_code)
 
 # Coluna Total Quota (soma das quotas)
