@@ -71,6 +71,7 @@ nomes_completos <- op_df |>
 titulos_df <- read.csv2(file.path(LISTS_DIR, "titulos.csv"), stringsAsFactors = FALSE, dec = ".")
 titulos_df$ticket_code <- as.integer(titulos_df$ticket_code)
 titulos_df$pvp         <- as.numeric(titulos_df$pvp)
+titulos_df <- titulos_df |> filter(!ticket_code %in% EXCLUIR_TICKET_CODES)
 
 # ---- 1. Carregar Dados de Output ---------------------------------------------
 # 1.1 Transferências
@@ -84,6 +85,7 @@ transf_raw[num_cols_tr] <- lapply(transf_raw[num_cols_tr], function(x) as.numeri
 quotas_raw <- read.csv2(F_QUOTAS, stringsAsFactors = FALSE, dec = ",")
 quotas_raw$ticket_code <- as.integer(quotas_raw$ticket_code)
 quotas_raw$quota       <- as.numeric(gsub(",", ".", quotas_raw$quota))
+quotas_raw <- quotas_raw |> filter(!ticket_code %in% EXCLUIR_TICKET_CODES)
 
 # 1.3 Receita Titulo Distribuir (RTD)
 rtd_raw <- read.csv2(F_RTD, stringsAsFactors = FALSE, dec = ",")
@@ -92,6 +94,7 @@ for (col in intersect(num_cols_rtd, names(rtd_raw))) {
   rtd_raw[[col]] <- as.numeric(gsub(",", ".", rtd_raw[[col]]))
 }
 rtd_raw$ticket_code <- as.integer(rtd_raw$ticket_code)
+rtd_raw <- rtd_raw |> filter(!ticket_code %in% EXCLUIR_TICKET_CODES)
 
 # 1.4 Vendas A por operador
 vendas_a_raw <- if (file.exists(F_VENDAS_A)) {
@@ -109,7 +112,7 @@ receitas_raw <- if (file.exists(F_RECEITAS)) {
     if (c %in% names(df_rec)) df_rec[[c]] <- as.numeric(gsub(",", ".", df_rec[[c]]))
   }
   df_rec$ticket_code <- as.integer(df_rec$ticket_code)
-  df_rec
+  df_rec |> filter(!ticket_code %in% EXCLUIR_TICKET_CODES)
 } else {
   NULL
 }
@@ -121,7 +124,7 @@ vendas_k_raw <- if (file.exists(F_VENDAS_K)) {
     if (c %in% names(df_vk)) df_vk[[c]] <- as.numeric(gsub(",", ".", df_vk[[c]]))
   }
   df_vk$ticket_code <- as.integer(df_vk$ticket_code)
-  df_vk
+  df_vk |> filter(!ticket_code %in% EXCLUIR_TICKET_CODES)
 } else {
   NULL
 }
@@ -138,7 +141,7 @@ rep_b_raw <- if (file.exists(F_REPARTICAO_B)) {
     if (c %in% names(df_rb)) df_rb[[c]] <- as.numeric(gsub(",", ".", df_rb[[c]]))
   }
   df_rb$ticket_code <- as.integer(df_rb$ticket_code)
-  df_rb
+  df_rb |> filter(!ticket_code %in% EXCLUIR_TICKET_CODES)
 } else {
   NULL
 }
@@ -151,11 +154,13 @@ cosp_raw$cosp_D <- as.numeric(gsub(",", ".", cosp_raw$cosp_D))
 pt_raw <- read.csv2(F_PT, stringsAsFactors = FALSE)
 pt_raw$ticket_code <- as.integer(pt_raw$ticket_code)
 pt_raw$pt_operador <- as.numeric(gsub(",", ".", pt_raw$pt_operador))
+pt_raw <- pt_raw |> filter(!ticket_code %in% EXCLUIR_TICKET_CODES)
 
 # 1.9 Distâncias médias por título × operador (Tabela 1b)
 dist_raw <- read.csv2(F_DISTANCIAS, stringsAsFactors = FALSE)
 dist_raw$ticket_code  <- as.integer(dist_raw$ticket_code)
 dist_raw$distancia_km <- as.numeric(gsub(",", ".", dist_raw$distancia_km))
+dist_raw <- dist_raw |> filter(!ticket_code %in% EXCLUIR_TICKET_CODES)
 
 # Total K de canais partilhados
 total_K_val <- sum(rtd_raw$receita_K, na.rm = TRUE)
@@ -183,6 +188,7 @@ pt_totais <- if (exists("F_PT") && file.exists(F_PT)) {
   df_pt |>
     dplyr::mutate(ticket_code = as.integer(ticket_code),
                   pt_operador = as.numeric(gsub(",", ".", pt_operador))) |>
+    dplyr::filter(!ticket_code %in% EXCLUIR_TICKET_CODES) |>
     dplyr::group_by(ticket_code) |>
     dplyr::summarise(pt_total = sum(pt_operador, na.rm = TRUE), .groups = "drop")
 } else {
@@ -1263,6 +1269,7 @@ for (col in c("qty_total_i", "passes_compensar_i", "COSP_i", "quota", "COSP_ij")
     cosp_detail_raw[[col]] <- as.numeric(gsub(",", ".", cosp_detail_raw[[col]]))
 }
 cosp_detail_raw$ticket_code <- as.integer(cosp_detail_raw$ticket_code)
+cosp_detail_raw <- cosp_detail_raw |> filter(!ticket_code %in% EXCLUIR_TICKET_CODES)
 
 # Total de passes a compensar = soma dos arredondamentos por título (não arredondar o total)
 passes_comp_mes  <- sum(unique(cosp_detail_raw[, c("ticket_code", "passes_compensar_i")])$passes_compensar_i,
