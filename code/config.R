@@ -206,6 +206,10 @@ CM_ENTITY_ID <- 75L
 # Scotturb (SC, entity 11) e validadores móveis fiscais (PV, entity 23)
 EXCLUIR_ENTITY_IDS <- c(11L, 23L)
 
+# Títulos a excluir das tabelas (08_tables.R)
+# Navegante Complemento cPT B (5941) e cPT A (5971)
+EXCLUIR_TICKET_CODES <- c(5941L, 5971L)
+
 # ---- Constantes regulamentares -----------------------------------------------
 # Valor Máximo de Compensação COSP regulado para 2023 (€)
 VMC_2023 <- 112562432.41
