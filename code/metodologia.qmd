@@ -365,10 +365,10 @@ Esta compensação deve ser calculada sobre a receita devida a cada Operador, ma
 Neste procedimento, apenas se apuram os valores de compensação pelo congelamento dos preços dos passes Navegante referentes à receita de passes devida \[B\], remetendo os restantes valores para os procedimentos de cálculo de cada uma das compensações dos respetivos títulos bonificados.
 
 O apuramento da compensação pelo congelamento tarifário tem por base a TAT definida anualmente pela AMT.
-O fator de compensação acumulado é determinado pelo produto das taxas de atualização tarifária em cadeia desde 2024 até ao ano em curso (`r ANO`):
+O fator de compensação acumulado é determinado pelo produto das taxas de atualização tarifária em cadeia desde 2024 até ao ano em curso (`r ANO`), a a aplicar aos valores das respetivas compensações por disponibilização dos passes Navegante:
 
 $$
-\text{Congelamento}_{\text{Passes Navegante}} = (1 + \text{TAT}_{2024}) \times (1 + \text{TAT}_{2025}) \times (1 + \text{TAT}_{2026}) - 1
+\text{Fator Congelamento}_{\text{Passes Navegante}} = (1 + \text{TAT}_{2024}) \times (1 + \text{TAT}_{2025}) \times (1 + \text{TAT}_{2026}) - 1
 $$
 
 Em que os valores da TAT são:
