@@ -860,7 +860,7 @@ tml_table_evolucao(tab7_pax, tab7_rec, has_var = has_var, mes = MES)
 
 # Proposta
 
-Ao abrigo do contrato de delegação e subdelegação de competências da Área Metropolitana de Lisboa na TML – Transportes Metropolitanos de Lisboa, E.M.T., S.A. e do disposto no Regulamento n.º 278-A/2019, na sua versão atual, coloca-se à consideração do Conselho de Administração da TML:
+Ao abrigo do contrato de delegação e subdelegação de competências da Área Metropolitana de Lisboa na TML – Transportes Metropolitanos de Lisboa, E.M.T., S.A. e do disposto no Regulamento n.º 278-A/2019, na sua versão atual, submete-se a aprovação superior:
 
 1)  **Aprovar as quotas de repartição** de receitas e de compensações determinadas com os dados de passageiros.km de `r mes_nome` de `r ANO`, conforme Tabela 1 do ficheiro “`r paste0("Anexo_Calculos_", SUFIXO, ".xlsx")`”;
 
