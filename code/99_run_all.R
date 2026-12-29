@@ -143,6 +143,25 @@ if (n_ok == length(resultados)) {
 cat(sprintf("\n%s\n", strrep("=", 70)))
 if (n_err == 0) {
   cat("✓ Pipeline completo sem erros.\n")
+  # Integração incremental com resumos-dashboard (apenas em modo definitivo GUARDAR_RECEITAS_ANTERIORES = TRUE)
+  f_resumos_hook <- "C:/Repos/resumos-dashboard/R/integrar_compensacao_mes.R"
+  if (file.exists(f_resumos_hook)) {
+    if (isTRUE(get0("GUARDAR_RECEITAS_ANTERIORES", ifnotfound = FALSE))) {
+      tryCatch({
+        env_res <- new.env(parent = globalenv())
+        source(f_resumos_hook, local = env_res, encoding = "UTF-8")
+        env_res$registar_navegante_resumos(
+          ano = ANO, mes = MES, out_dir = OUT_DIR,
+          overwrite = TRUE,
+          auto_build = isTRUE(get0("ATUALIZAR_RESUMOS_DASHBOARD", ifnotfound = TRUE))
+        )
+      }, error = function(e) {
+        warning("Aviso ao sincronizar com resumos-dashboard: ", conditionMessage(e), call. = FALSE)
+      })
+    } else {
+      cat("ℹ Modo de teste (GUARDAR_RECEITAS_ANTERIORES = FALSE): resumos-dashboard não alterado.\n")
+    }
+  }
 } else {
   cat("✗ Pipeline concluído COM ERROS - verificar output acima.\n")
 }

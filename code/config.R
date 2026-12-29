@@ -15,10 +15,14 @@ RENDER_OFICIO1     <- TRUE
 RENDER_OFICIO2     <- TRUE
 RENDER_DOCX        <- TRUE   # Gera também versões Word (DOCX) nativas via Quarto
 
-# Controlo de gravação em lists/receitas_anteriores.csv:
-# FALSE = modo de teste (usa os valores do mês atual apenas em memória para gráficos/tabelas, sem alterar o CSV)
-# TRUE  = modo definitivo/lock (adiciona ou atualiza os valores deste ANO/MES em lists/receitas_anteriores.csv)
+# Controlo de gravação em lists/receitas_anteriores.csv e resumos-dashboard:
+# FALSE = modo de teste (usa os valores do mês atual apenas em memória para gráficos/tabelas, sem alterar CSVs históricos)
+# TRUE  = modo definitivo/lock (adiciona ou atualiza os valores deste ANO/MES em lists/receitas_anteriores.csv e em resumos-dashboard)
 GUARDAR_RECEITAS_ANTERIORES <- TRUE
+
+# Se TRUE (e GUARDAR_RECEITAS_ANTERIORES = TRUE), reconstrói/publica automaticamente o resumos-dashboard
+# assim que os 3 repositórios mensais (Compensacoes + PasseJovem Fase 2 + CirculaPT Corrigido) estiverem fechados para este mês
+ATUALIZAR_RESUMOS_DASHBOARD <- TRUE
 
 # ============================================================================
 # A partir daqui, alterar apenas se souber o que está a fazer (operadores APEX, caminhos, nomes de ficheiros, etc.)
@@ -32,6 +36,7 @@ if (nzchar(Sys.getenv("RENDER_OFICIO1")))              RENDER_OFICIO1 <- as.logi
 if (nzchar(Sys.getenv("RENDER_OFICIO2")))              RENDER_OFICIO2 <- as.logical(Sys.getenv("RENDER_OFICIO2"))
 if (nzchar(Sys.getenv("RENDER_DOCX")))                 RENDER_DOCX <- as.logical(Sys.getenv("RENDER_DOCX"))
 if (nzchar(Sys.getenv("GUARDAR_RECEITAS_ANTERIORES"))) GUARDAR_RECEITAS_ANTERIORES <- as.logical(Sys.getenv("GUARDAR_RECEITAS_ANTERIORES"))
+if (nzchar(Sys.getenv("ATUALIZAR_RESUMOS_DASHBOARD"))) ATUALIZAR_RESUMOS_DASHBOARD <- as.logical(Sys.getenv("ATUALIZAR_RESUMOS_DASHBOARD"))
 
 # ---- Caminhos base -----------------------------------------------------------
 BASE_DIR <- here::here()   # raiz do projecto (onde está o code/)
